@@ -40,6 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(urlSitio()),
     title: { default: DEFAULT_TITLE, template: `%s — ${NOMBRE_SITIO}` },
     description: DESCRIPCION_SITIO,
+    authors: [{ name: NOMBRE_SITIO, url: urlSitio() }],
+    publisher: NOMBRE_SITIO,
     manifest: "/site.webmanifest",
     icons: {
       icon: [

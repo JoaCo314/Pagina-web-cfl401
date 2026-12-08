@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import NoticiaDetail from "@/components/NoticiaDetail";
 import JsonLd from "@/components/JsonLd";
 import { prisma } from "@/lib/prisma";
-import { DEFAULT_OG_IMAGE, urlSitio } from "@/lib/meta";
+import { DEFAULT_OG_IMAGE, NOMBRE_SITIO, urlSitio } from "@/lib/meta";
 import { generarEsquemaNoticia } from "@/lib/schema";
 import { NOTICIA_SELECT } from "@/lib/noticiaAdmin";
 import type { Noticia } from "@/lib/noticiaUtils";
@@ -30,6 +30,8 @@ export async function generateMetadata({
         resumen: true,
         contenido: true,
         imagenUrl: true,
+        fecha: true,
+        updatedAt: true,
       },
     });
     if (!noticia) return {};
@@ -43,6 +45,7 @@ export async function generateMetadata({
     return {
       title: noticia.titulo,
       description: descripcion,
+      authors: [{ name: NOMBRE_SITIO }],
       alternates: {
         canonical: `/noticias/${noticia.id}`,
       },
@@ -51,6 +54,9 @@ export async function generateMetadata({
         title: noticia.titulo,
         description: descripcion,
         url: `${urlSitio()}/noticias/${noticia.id}`,
+        publishedTime: noticia.fecha.toISOString(),
+        modifiedTime: noticia.updatedAt.toISOString(),
+        authors: [NOMBRE_SITIO],
         images: [
           {
             url: imagen,
