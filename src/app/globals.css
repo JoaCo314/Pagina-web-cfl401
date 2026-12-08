@@ -1310,7 +1310,8 @@ a {
 .noticia-card.con-imagen .noticia-img {
   width: 280px;
   height: auto;
-  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  aspect-ratio: auto;
 }
 .noticia-body {
   padding: 24px;
@@ -1363,7 +1364,8 @@ a {
 .noticias-home .noticia-card.con-imagen {
   flex-direction: column;
 }
-.noticias-home .noticia-img {
+.noticias-home .noticia-img,
+.noticias-home .noticia-card.con-imagen .noticia-img {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
@@ -6010,6 +6012,7 @@ a {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
+    min-height: 0;
   }
 }
 

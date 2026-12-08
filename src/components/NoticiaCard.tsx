@@ -18,7 +18,7 @@ export default function NoticiaCard({ noticia }: { noticia: Noticia }) {
 
   return (
     <article className="noticia-card con-imagen">
-      <div className="noticia-img aspect-video relative overflow-hidden shrink-0">
+      <div className="noticia-img relative overflow-hidden shrink-0">
         {tieneImagen ? (
           <Image
             className="object-cover"
@@ -34,7 +34,7 @@ export default function NoticiaCard({ noticia }: { noticia: Noticia }) {
           />
         ) : (
           <div
-            className="w-full h-full min-h-[160px] flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#122a45] via-[#1b3a5c] to-[#2a6ea3] text-white p-4 text-center select-none"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#122a45] via-[#1b3a5c] to-[#2a6ea3] text-white p-4 text-center select-none"
             aria-label={`Noticia: ${noticia.titulo}`}
           >
             <svg

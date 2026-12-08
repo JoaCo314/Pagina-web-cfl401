@@ -6,39 +6,17 @@ import JsonLd from "@/components/JsonLd";
 import { prisma } from "@/lib/prisma";
 import { sanitizarHtmlLectura } from "@/lib/htmlEnriquecido";
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE, NOMBRE_SITIO, urlSitio } from "@/lib/meta";
+import { metadataSeccion } from "@/lib/meta";
 import { generarEsquemaFaq } from "@/lib/schema";
 
-const title = "Preguntas frecuentes";
-const description =
-  "Respuestas a las dudas más comunes sobre inscripción, cursada y documentación en el CFL 401 Azul.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/preguntas-frecuentes",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${urlSitio()}/preguntas-frecuentes`,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: `${title} — ${NOMBRE_SITIO}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export function generateMetadata(): Metadata {
+  return metadataSeccion({
+    title: "Preguntas frecuentes",
+    description:
+      "Respuestas a las dudas más comunes sobre inscripción, cursada y documentación en el CFL 401 Azul.",
+    path: "/preguntas-frecuentes",
+  });
+}
 
 export const dynamic = "force-dynamic";
 
