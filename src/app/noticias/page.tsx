@@ -2,7 +2,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import NoticiasList from "@/components/NoticiasList";
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE, NOMBRE_SITIO, urlSitio } from "@/lib/meta";
+import { metadataSeccion } from "@/lib/meta";
 import { prisma } from "@/lib/prisma";
 import { NOTICIA_SELECT } from "@/lib/noticiaAdmin";
 import type { Noticia } from "@/lib/noticiaUtils";
@@ -11,36 +11,14 @@ export const dynamic = "force-dynamic";
 
 const POR_PAGINA = 12;
 
-const title = "Noticias y Novedades";
-const description =
-  "Convocatorias, aperturas de inscripciones y actividades institucionales del CFL 401 Azul.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/noticias",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${urlSitio()}/noticias`,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: `${title} — ${NOMBRE_SITIO}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export function generateMetadata(): Metadata {
+  return metadataSeccion({
+    title: "Noticias y Novedades",
+    description:
+      "Convocatorias, aperturas de inscripciones y actividades institucionales del CFL 401 Azul.",
+    path: "/noticias",
+  });
+}
 
 export default async function NoticiasPage() {
   let noticias: Noticia[] | undefined;

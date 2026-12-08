@@ -71,6 +71,10 @@ services:
       # IP real. Ponelo en `true` solo detrás de Nginx/Traefik/Dokploy; si no, los
       # límites por IP comparten una única clave para todas las conexiones.
       TRUST_PROXY: ${TRUST_PROXY:-false}
+      # URL pública del sitio (sin barra final) para metadatos Open Graph,
+      # canonicals, sitemap y robots.
+      SITE_URL: ${SITE_URL:-}
+      INSTAGRAM_URL: ${INSTAGRAM_URL:-}
     depends_on:
       db:
         condition: service_healthy
